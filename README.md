@@ -1,89 +1,174 @@
 # Sincay Restaurant Management System
 
-Du an website nha hang xay dung bang Laravel, gom khu vuc khach hang va trang quan tri noi bo cho admin/nhan vien. He thong tap trung vao quy trinh dat mon, dat ban, quan ly don hang, san pham, khach hang va theo doi hoat dong kinh doanh tren dashboard.
+## 1. Giới thiệu dự án
 
-README nay duoc viet theo huong portfolio de nha tuyen dung co the xem nhanh muc tieu du an, pham vi chuc nang, cong nghe su dung va cach chay source.
+`Sincay Restaurant Management System` là dự án website nhà hàng được phát triển bằng Laravel, gồm hai khu vực chính:
 
-## Tong quan du an
+- Khu vực khách hàng để xem thực đơn, đặt món, đặt bàn và theo dõi đơn hàng.
+- Khu vực quản trị dành cho admin và nhân viên để quản lý sản phẩm, đơn hàng, khách hàng, đặt bàn và vận hành hệ thống.
 
-- Loai du an: Web application cho nha hang
-- Kien truc: Laravel MVC
-- Doi tuong su dung: Khach hang, nhan vien, admin
-- Muc tieu: Xay dung mot he thong dat mon va quan tri don hang co giao dien than thien, luong xu ly ro rang va de mo rong
+Mục tiêu của dự án là xây dựng một hệ thống web quản lý nhà hàng có luồng nghiệp vụ rõ ràng, giao diện thân thiện, dễ mở rộng và thể hiện được năng lực backend với Laravel theo mô hình MVC.
 
-## Chuc nang chinh
+## 2. Mục tiêu và phạm vi
 
-### Phia khach hang
+Dự án tập trung giải quyết các nhu cầu phổ biến của một website nhà hàng:
 
-- Xem trang chu, menu, blog, gallery va thong tin lien he
-- Xem chi tiet mon an va loc mon theo danh muc
-- Them san pham vao gio hang, cap nhat so luong va ap dung ma giam gia
-- Dat hang va theo doi lich su don hang
-- Dat ban truc tuyen
-- Quan ly ho so ca nhan, thong tin giao hang va danh sach yeu thich
-- Gui danh gia tren trang chu
+- Hiển thị thông tin nhà hàng và thực đơn cho khách hàng.
+- Hỗ trợ giỏ hàng, đặt món, áp mã giảm giá và theo dõi đơn hàng.
+- Hỗ trợ đặt bàn trực tuyến.
+- Hỗ trợ khu vực quản trị để quản lý dữ liệu và theo dõi hoạt động kinh doanh.
+- Phân quyền người dùng theo vai trò để đảm bảo mỗi nhóm người dùng truy cập đúng chức năng của mình.
 
-### Phia quan tri
+## 3. Công nghệ sử dụng
 
-- Dashboard thong ke doanh thu, don hang, san pham va khach hang
-- Quan ly san pham: them, sua, xoa, cap nhat ton kho, bat tat trang thai
-- Quan ly danh muc, ma giam gia va nguoi dung
-- Quan ly don hang, cap nhat trang thai don, theo doi lich su xu ly
-- Quan ly dat ban va khach hang
-- Phan quyen theo vai tro admin, staff, customer
+### Backend
 
-## Cong nghe su dung
+- PHP 8.2+
+- Laravel 12
+- Eloquent ORM
+- Middleware
+- Migration và Seeder
 
-- Backend: PHP 8.2+, Laravel 12
-- Frontend: Blade, HTML, CSS, JavaScript
-- Database: MySQL
-- Build tools: Vite, NPM
-- Khac: Eloquent ORM, Migration, Seeder, Middleware phan quyen
+### Frontend
 
-## Diem nhan ky thuat
+- Blade Template Engine
+- HTML, CSS, JavaScript
+- Vite để build tài nguyên frontend
 
-- To chuc code theo mo hinh MVC, tach biet controller, model, view va middleware
-- Su dung migration va seeder de khoi tao du lieu dong bo
-- Xay dung phan quyen theo role cho admin, nhan vien va khach hang
-- Co khu vuc dashboard va cac module CRUD phuc vu van hanh noi bo
-- San sang demo local qua `php artisan serve` va chia se tam thoi bang `ngrok`
+### Database
 
-## Man hinh va pham vi nghiep vu
+- MySQL
 
-- Khach hang: menu, gio hang, dat hang, dat ban, profile, wishlist
-- Van hanh noi bo: dashboard, products, orders, categories, customers, users, reservations, coupons
-- Xac thuc: dang ky, dang nhap, quen mat khau, cap nhat ho so
+### Công cụ hỗ trợ
 
-## Cai dat va chay source
+- Composer
+- NPM / Node.js
+- Laragon để chạy local trong môi trường Windows
+- ngrok để chia sẻ link demo tạm thời
 
-### Yeu cau moi truong
+## 4. Chức năng chính
 
-- PHP 8.2 tro len
-- Composer 2 tro len
-- MySQL hoac MariaDB
-- Node.js 18 tro len
+### 4.1. Chức năng phía khách hàng
+
+- Xem trang chủ, giới thiệu, blog, thư viện ảnh và liên hệ.
+- Xem danh sách món ăn theo danh mục.
+- Xem chi tiết sản phẩm.
+- Thêm sản phẩm vào giỏ hàng.
+- Cập nhật số lượng sản phẩm trong giỏ hàng.
+- Áp dụng mã giảm giá.
+- Đặt hàng và thanh toán theo quy trình của hệ thống.
+- Theo dõi lịch sử đơn hàng cá nhân.
+- Hủy đơn hàng trong các trường hợp phù hợp.
+- Đặt bàn trực tuyến.
+- Quản lý hồ sơ cá nhân.
+- Quản lý danh sách yêu thích.
+- Gửi đánh giá ở trang chủ.
+- Nhận và xem thông báo trong tài khoản cá nhân.
+
+### 4.2. Chức năng phía quản trị
+
+- Xem dashboard thống kê doanh thu, đơn hàng, sản phẩm và khách hàng.
+- Quản lý danh mục món ăn.
+- Quản lý sản phẩm.
+- Quản lý đơn hàng và cập nhật trạng thái đơn.
+- Quản lý khách hàng.
+- Quản lý mã giảm giá.
+- Quản lý đặt bàn.
+- Quản lý người dùng.
+- Quản lý vai trò và phân quyền theo nhóm người dùng.
+- Theo dõi dữ liệu vận hành trên các màn hình quản trị.
+
+## 5. Vai trò người dùng trong hệ thống
+
+Hệ thống hiện phân chia các nhóm người dùng chính như sau:
+
+- `Admin`: có quyền truy cập đầy đủ khu vực quản trị.
+- `Staff`: có quyền truy cập các chức năng quản trị phù hợp với nghiệp vụ vận hành.
+- `Customer`: sử dụng khu vực khách hàng như đặt món, đặt bàn, xem đơn hàng và cập nhật hồ sơ.
+
+Việc phân quyền được xử lý bằng middleware và role trong hệ thống.
+
+## 6. Điểm nhấn kỹ thuật
+
+- Xây dựng theo mô hình Laravel MVC, tách biệt phần xử lý nghiệp vụ và giao diện.
+- Tổ chức dữ liệu bằng migration và seeder để dễ khởi tạo môi trường mới.
+- Có cơ chế phân quyền theo vai trò người dùng.
+- Có khu vực quản trị riêng cho admin và nhân viên.
+- Có xử lý giỏ hàng, đơn hàng, đặt bàn, mã giảm giá và hồ sơ người dùng.
+- Có thể chạy local ổn định và chia sẻ demo nhanh bằng `ngrok`.
+- Dự án thể hiện được các kỹ năng backend web thực tế như CRUD, authentication, authorization, xử lý dữ liệu, tổ chức source code và làm việc với database.
+
+## 7. Cấu trúc các nhóm chức năng
+
+### Khu vực khách hàng
+
+- Trang chủ
+- Thực đơn
+- Chi tiết món ăn
+- Giỏ hàng
+- Thanh toán / đặt hàng
+- Đặt bàn
+- Blog
+- Danh sách yêu thích
+- Hồ sơ cá nhân
+- Đơn hàng của tôi
+- Thông báo
+
+### Khu vực quản trị
+
+- Dashboard
+- Sản phẩm
+- Danh mục
+- Đơn hàng
+- Khách hàng
+- Người dùng
+- Vai trò
+- Mã giảm giá
+- Đặt bàn
+
+## 8. Yêu cầu môi trường
+
+Để chạy dự án trên máy local, cần chuẩn bị:
+
+- PHP 8.2 trở lên
+- Composer 2 trở lên
+- MySQL hoặc MariaDB
+- Node.js 18 trở lên
 - NPM
 
-### 1. Cai dat package
+## 9. Hướng dẫn cài đặt và chạy dự án
+
+### Bước 1. Clone source code
+
+```bash
+git clone <repository-url>
+cd src
+```
+
+### Bước 2. Cài đặt dependency
 
 ```bash
 composer install
 npm install
 ```
 
-### 2. Tao file moi truong
+### Bước 3. Tạo file môi trường
+
+Tạo file `.env` từ file mẫu:
 
 ```bash
 cp .env.example .env
 ```
 
-Neu dung Windows PowerShell:
+Nếu dùng Windows PowerShell:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-### 3. Cau hinh database trong `.env`
+### Bước 4. Cấu hình database
+
+Mở file `.env` và cập nhật lại thông tin kết nối cơ sở dữ liệu:
 
 ```env
 DB_CONNECTION=mysql
@@ -94,50 +179,58 @@ DB_USERNAME=your_username
 DB_PASSWORD=your_password
 ```
 
-### 4. Tao app key va khoi tao database
+### Bước 5. Tạo application key
 
 ```bash
 php artisan key:generate
+```
+
+### Bước 6. Tạo bảng và dữ liệu mẫu
+
+```bash
 php artisan migrate --seed
 php artisan storage:link
 ```
 
-Neu can reset du lieu mau:
+Nếu muốn làm mới toàn bộ dữ liệu:
 
 ```bash
 php artisan migrate:fresh --seed
 ```
 
-### 5. Chay du an
-
-Cach pho bien:
+### Bước 7. Build tài nguyên frontend
 
 ```bash
 npm run build
-php artisan serve
 ```
 
-Truy cap:
-
-- Trang khach hang: `http://127.0.0.1:8000`
-- Trang quan tri: `http://127.0.0.1:8000/dashboard`
-
-Neu muon dev frontend theo thoi gian thuc:
+Hoặc nếu muốn chạy chế độ phát triển:
 
 ```bash
-php artisan serve
 npm run dev
 ```
 
-## Tai khoan demo
+### Bước 8. Chạy dự án
 
-Sau khi chay seeder, co the dang nhap bang:
+```bash
+php artisan serve
+```
+
+Sau đó truy cập:
+
+- Trang khách hàng: `http://127.0.0.1:8000`
+- Trang quản trị: `http://127.0.0.1:8000/dashboard`
+
+## 10. Tài khoản demo
+
+Sau khi chạy seeder, có thể đăng nhập bằng các tài khoản mẫu sau:
 
 - Admin: `admin@example.com` / `123456`
 - User demo: `vana@example.com` / `123456`
 - Staff: `staff1@example.com` / `123456`
+- Staff: `staff2@example.com` / `123456`
 
-## Cau truc thu muc chinh
+## 11. Cấu trúc thư mục chính
 
 ```text
 app/
@@ -151,17 +244,20 @@ storage/
 tests/
 ```
 
-Mo ta ngan:
+### Mô tả ngắn
 
-- `app/Http/Controllers`: xu ly logic cho frontend va admin
-- `app/Models`: model nghiep vu nhu User, Product, Order, Coupon, Reservation
-- `app/Http/Middleware`: middleware xac thuc va phan quyen
-- `database/migrations`: cau truc bang du lieu
-- `database/seeders`: du lieu mau cho tai khoan va nghiep vu
-- `resources/views`: giao dien Blade cho khach hang va trang quan tri
-- `public/assets`: tai nguyen tinh nhu CSS, JS, hinh anh
+- `app/Http/Controllers`: chứa controller cho frontend và admin.
+- `app/Http/Middleware`: chứa middleware xác thực và phân quyền.
+- `app/Models`: chứa các model nghiệp vụ như `User`, `Product`, `Order`, `Coupon`, `Reservation`.
+- `app/Providers`: cấu hình và đăng ký service dùng chung cho toàn hệ thống.
+- `database/migrations`: định nghĩa cấu trúc bảng dữ liệu.
+- `database/seeders`: sinh dữ liệu mẫu phục vụ chạy thử và demo.
+- `resources/views`: giao diện Blade cho frontend và admin.
+- `public/assets`: chứa CSS, JavaScript, hình ảnh và thư viện tĩnh.
+- `routes/web.php`: khai báo các route chính của hệ thống.
+- `storage`: chứa file log, cache, session và dữ liệu public khi cần.
 
-## Lenh huu ich
+## 12. Một số lệnh hữu ích
 
 ```bash
 php artisan route:list
@@ -172,20 +268,82 @@ php artisan view:clear
 php artisan storage:link
 ```
 
-## Huong demo online tam thoi
+## 13. Hướng dẫn demo online tạm thời bằng ngrok
 
-Du an co the demo nhanh qua `ngrok`:
+Nếu muốn chia sẻ nhanh dự án cho người khác xem mà chưa deploy lên hosting, có thể dùng `ngrok`.
+
+### Bước 1. Chạy Laravel local
 
 ```bash
 php artisan serve
+```
+
+### Bước 2. Mở tunnel bằng ngrok
+
+```bash
 ngrok http 8000
 ```
 
-Sau do gui link `https://...ngrok-free.dev` cho nguoi xem.
+Sau khi chạy, ngrok sẽ cung cấp một link public dạng:
 
-## Ghi chu danh cho nha tuyen dung
+```text
+https://xxxxx.ngrok-free.dev
+```
 
-- Day la du an tap trung vao nghiep vu web backend va van hanh he thong cho nha hang
-- Phan admin va customer duoc tach ro rang theo role va luong xu ly
-- Du an the hien kha nang lam viec voi Laravel MVC, CRUD, authentication, phan quyen, migration, seeder va to chuc source code co cau truc
+Chỉ cần gửi link này cho người khác để họ xem bản demo.
+
+Lưu ý:
+
+- Máy local của bạn phải đang bật.
+- `php artisan serve` phải đang chạy.
+- `ngrok` phải đang chạy.
+- Nếu tắt một trong hai, người khác sẽ không truy cập được.
+
+## 14. Hướng dẫn xử lý lỗi thường gặp
+
+### Không kết nối được database
+
+- Kiểm tra database `restaurant` đã được tạo chưa.
+- Kiểm tra lại `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` trong `.env`.
+- Chạy lại:
+
+```bash
+php artisan config:clear
+```
+
+### Không hiển thị ảnh upload
+
+Chạy:
+
+```bash
+php artisan storage:link
+```
+
+### Không load được CSS hoặc JS
+
+- Kiểm tra đã chạy `npm install` chưa.
+- Kiểm tra đã chạy `npm run build` hoặc `npm run dev` chưa.
+- Thử hard refresh trình duyệt bằng `Ctrl + F5`.
+
+### Lỗi dữ liệu mẫu hoặc muốn reset dữ liệu
+
+```bash
+php artisan migrate:fresh --seed
+```
+
+## 15. Ý nghĩa dự án trong hồ sơ cá nhân
+
+Dự án này thể hiện các năng lực chính của một lập trình viên PHP/Laravel ở mảng web backend và fullstack cơ bản:
+
+- Thiết kế và phát triển ứng dụng web theo Laravel MVC.
+- Làm việc với database MySQL thông qua migration, seeder và Eloquent ORM.
+- Xây dựng chức năng CRUD hoàn chỉnh cho cả frontend và admin.
+- Xử lý xác thực người dùng và phân quyền.
+- Tổ chức source code rõ ràng theo module.
+- Có tư duy phát triển một hệ thống web theo bài toán nghiệp vụ thực tế.
+
+## 16. Ghi chú
+
+- Dự án phù hợp để trình bày như một sản phẩm portfolio khi ứng tuyển vị trí thực tập sinh, fresher hoặc junior PHP/Laravel.
+- Khi chỉnh sửa các file tiếng Việt, nên lưu theo UTF-8 để tránh lỗi hiển thị ký tự.
 
