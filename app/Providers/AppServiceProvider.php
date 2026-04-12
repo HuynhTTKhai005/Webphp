@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Contracts\CartContract;
 use App\Models\Cart;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -24,6 +25,10 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Paginator::useBootstrap();
+
+        if (request()->header('x-forwarded-proto') === 'https' || app()->environment('production')) {
+            URL::forceScheme('https');
+        }
 
         View::composer('partials.header', function ($view): void {
             /** @var CartContract $cartService */

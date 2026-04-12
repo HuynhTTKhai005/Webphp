@@ -65,6 +65,15 @@
                             </div>
                         @endif
 
+                        <div
+                            style="margin-bottom: 18px; padding: 14px 16px; border: 1px solid #ffd8c2; border-radius: 12px; background: #fff7f3; color: #6b3a20;">
+                            <div style="font-weight: 700; margin-bottom: 8px;">Tai khoan demo</div>
+                            <div style="font-size: 14px; line-height: 1.6;">
+                                Admin: <strong>admin@example.com</strong> / <strong>123456</strong><br>
+                                User: <strong>vana@example.com</strong> / <strong>123456</strong>
+                            </div>
+                        </div>
+
                         <button type="submit" class="submit-btn" style="width: 100%; cursor: pointer;">
                             Đăng nhập
                         </button>
@@ -82,4 +91,3 @@
     </div>
 
 @endsection
-
