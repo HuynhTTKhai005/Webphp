@@ -7,7 +7,7 @@
     <!-- Hero Slider (Bootstrap 5 Carousel) -->
     <section class="hero-slider position-relative top-0">
         <div id="heroCarousel" class="carousel carousel-fade" data-bs-ride="carousel">
-            <!-- Indicators (dấu chấm dưới) -->
+            <!-- Indicators  -->
             <div class="carousel-indicators">
                 <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true"
                     aria-label="Slide 1"></button>
@@ -131,7 +131,7 @@
 
                             <div class="wrap-text-blo1 pt-4">
                                 <a href="#" class="text-decoration-none">
-                                    <h4 class="txt5 color0-hov m-b-13">
+                                    <h4 class="txt5 color0-hov mb-3">
                                         Nhà Hàng Lung Linh
                                     </h4>
                                 </a>
@@ -155,7 +155,7 @@
 
                             <div class="wrap-text-blo1 pt-4">
                                 <a href="#" class="text-decoration-none">
-                                    <h4 class="txt5 color0-hov m-b-13">
+                                    <h4 class="txt5 color0-hov mb-3">
                                         Món ăn ngon miệng
                                     </h4>
                                 </a>
@@ -179,7 +179,7 @@
 
                             <div class="wrap-text-blo1 pt-4">
                                 <a href="#" class="text-decoration-none">
-                                    <h4 class="txt5 color0-hov m-b-13">
+                                    <h4 class="txt5 color0-hov mb-3">
                                         Những Gì Bạn Yêu Thích
                                     </h4>
                                 </a>

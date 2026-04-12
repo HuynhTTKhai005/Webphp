@@ -10,12 +10,8 @@
         </div>
     </section>
 
-    <section class="section-mainmenu p-t-110 p-b-70  ">
+    <section class="page-section">
         <div class="container">
-            {{-- @if (session('success'))
-                <div class="alert alert-success mb-4">{{ session('success') }}</div>
-            @endif --}}
-
             <div class="mb-4">
                 <a href="{{ route('menu') }}" class="btn btn-secondary">
                     <i class="fas fa-arrow-left"></i> Quay lại menu

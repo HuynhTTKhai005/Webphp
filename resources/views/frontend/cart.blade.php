@@ -4,7 +4,7 @@
     <section class="titles text-center text-white"
         style="background: url({{ asset('assets/images/bgintro.png') }}) center/cover no-repeat; min-height: 320px;">
         <div class="container">
-            <h2 class="tit">{{ __('frontend.cart.title') }}</h2>
+            <h2 class="tit">{{ 'Giỏ hàng' }}</h2>
         </div>
     </section>
 

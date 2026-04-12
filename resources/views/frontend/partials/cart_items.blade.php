@@ -5,7 +5,7 @@
             <div class="form-check d-flex align-items-center gap-2 m-0">
                 <input class="form-check-input" type="checkbox" id="selectAll" style="width: 1.2rem; height: 1.2rem; cursor: pointer;">
                 <label class="form-check-label fw-bold mb-0" for="selectAll" style="cursor: pointer; padding-top: 3px;">
-                    {{ __('frontend.cart.select_all', ['count' => count($cart)]) }}
+                    {{ 'Chọn tất cả (' . count($cart) . ' sản phẩm)' }}
                 </label>
             </div>
         </div>
@@ -53,23 +53,23 @@
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="action-btn save">
-                                                <i class="fas fa-heart"></i> {{ __('frontend.cart.favorite') }}
+                                                <i class="fas fa-heart"></i> {{ 'Yêu thích' }}
                                             </button>
                                         </form>
                                     @else
                                         <form action="{{ route('wishlist.store', $id) }}" method="POST" class="d-inline js-wishlist-form" data-product-id="{{ $id }}" data-action="add">
                                             @csrf
                                             <button type="submit" class="action-btn save">
-                                                <i class="far fa-heart"></i> {{ __('frontend.cart.favorite') }}
+                                                <i class="far fa-heart"></i> {{ 'Yêu thích' }}
                                             </button>
                                         </form>
                                     @endif
                                 @else
                                     <a href="{{ route('login') }}" class="action-btn save">
-                                        <i class="far fa-heart"></i> {{ __('frontend.cart.favorite') }}
+                                        <i class="far fa-heart"></i> {{ 'Yêu thích' }}
                                     </a>
                                 @endauth
-                                <div class="p-2">{{ __('frontend.cart.spicy_level') }}: {{ $item['spicy_level'] ?? __('frontend.cart.none') }}</div>
+                                <div class="p-2">{{ 'Mức cay' }}: {{ $item['spicy_level'] ?? 'Không' }}</div>
                             </div>
                         </div>
 
@@ -91,16 +91,16 @@
             @method('DELETE')
             <input type="hidden" name="items" id="remove-selected-items">
             <button type="submit" class="btn btn-sm btn-outline-danger" id="btn-remove-selected" disabled>
-                <i class="fas fa-trash-alt me-1"></i> {{ __('frontend.cart.remove') }}
+                <i class="fas fa-trash-alt me-1"></i> {{ 'Xóa' }}
             </button>
         </form>
     @else
         <div class="text-center mt-5 bg-white p-5 rounded shadow-sm border">
             <i class="fas fa-shopping-cart fa-4x text-muted mb-3 opacity-50"></i>
-            <h3>{{ __('frontend.cart.empty_title') }}</h3>
+            <h3>{{ 'Giỏ hàng của bạn đang trống' }}</h3>
             <br>
             <a href="{{ route('menu') }}" class="btn btn-danger btn-lg px-5 rounded-pill">
-                {{ __('frontend.cart.continue_shopping') }}
+                {{ 'Tiếp tục mua sắm' }}
             </a>
         </div>
     @endif

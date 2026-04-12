@@ -10,7 +10,7 @@
         </div>
     </section>
 
-    <section class="wishlist-page p-t-80 p-b-80">
+    <section class="wishlist-page">
         <div class="container">
             <div class="wishlist-header">
                 <div>

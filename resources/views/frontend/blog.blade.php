@@ -11,7 +11,7 @@
         </div>
     </section>
 
-    <section class="section-mainmenu p-t-110 p-b-70  ">
+    <section class="page-section">
         <div class="container">
             <div class="row g-4">
                 <div class="col-lg-4 order-lg-2">

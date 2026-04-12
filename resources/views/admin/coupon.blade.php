@@ -77,7 +77,7 @@
                 <div class="filter-group">
                     <label>Loại giảm giá</label>
                     <select class="filter-select" name="type">
-                        <option value="">Tất cả lo?i</option>
+                        <option value="">Tất cả loại</option>
                         <option value="percent" {{ request('type') === 'percent' ? 'selected' : '' }}>Phần trăm (%)
                         </option>
                         <option value="fixed" {{ request('type') === 'fixed' ? 'selected' : '' }}>Cố định</option>

@@ -30,6 +30,7 @@ class CartController extends Controller
         return view('frontend.cart', compact('cart', 'wishlistProductIds', 'coupon', 'summary'));
     }
 
+    //thêm sản phẩm vào giỏ
     public function add(Request $request, $id)
     {
         $product = Product::findOrFail($id);

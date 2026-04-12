@@ -3434,6 +3434,14 @@ p {
     }
 }
 
+.page-section {
+    padding: 110px 0 70px;
+}
+
+.page-section-sm {
+    padding: 60px 0;
+}
+
 /* Wishlist Page */
 .wishlist-page {
     background: #f8f8f8;

@@ -10,7 +10,7 @@
         </div>
     </section>
 
-    <section class="section-mainmenu p-t-110 p-b-70">
+    <section class="page-section">
         <div class="container">
             @if ($coupons->isEmpty())
                 <div class="text-center py-5 bg-white rounded shadow-sm border">

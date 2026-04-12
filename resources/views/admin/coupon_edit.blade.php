@@ -29,8 +29,8 @@
                         <label>Loại giảm giá <span class="required">*</span></label>
                         <select class="form-control" name="discount_type" required>
                             <option value="percent"
-                                {{ old('discount_type', $coupon->discount_type) === 'percent' ? 'selected' : '' }}>Ph?n
-                                tram (%)</option>
+                                {{ old('discount_type', $coupon->discount_type) === 'percent' ? 'selected' : '' }}>Phần
+                                trăm (%)</option>
                             <option value="fixed"
                                 {{ old('discount_type', $coupon->discount_type) === 'fixed' ? 'selected' : '' }}>Cố định
                             </option>
