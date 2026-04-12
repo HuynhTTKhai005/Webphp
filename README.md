@@ -1,343 +1,167 @@
-# Sincay Restaurant (Laravel)
+# Sincay Restaurant Management System
 
-Dự án website nhà hàng gồm frontend đặt món, đặt bàn và khu vực quản trị dành cho admin/nhân viên. Hệ thống được xây dựng theo mô hình MVC của Laravel, sử dụng MySQL phpmyadmin trong laragon để lưu trữ dữ liệu và giao diện blade, html, css, js.
+Du an website nha hang xay dung bang Laravel, gom khu vuc khach hang va trang quan tri noi bo cho admin/nhan vien. He thong tap trung vao quy trinh dat mon, dat ban, quan ly don hang, san pham, khach hang va theo doi hoat dong kinh doanh tren dashboard.
 
-## 1. Mô tả chức năng chính
+README nay duoc viet theo huong portfolio de nha tuyen dung co the xem nhanh muc tieu du an, pham vi chuc nang, cong nghe su dung va cach chay source.
 
-### Frontend khách hàng
+## Tong quan du an
 
-- Xem trang chủ, thực đơn, bài viết, thư viện ảnh, liên hệ.
-- Tìm kiếm và lọc món ăn theo danh mục.
-- Xem chi tiết sản phẩm.
-- Thêm sản phẩm vào giỏ hàng và cập nhật số lượng.
-- Áp dụng mã giảm giá khi đặt hàng.
-- Đặt hàng và theo dõi lịch sử đơn hàng.
-- Quản lý hồ sơ cá nhân và địa chỉ nhận hàng.
-- Thêm sản phẩm vào danh sách yêu thích.
-- Đặt bàn trực tuyến.
-- Gửi đánh giá tại trang chủ.
+- Loai du an: Web application cho nha hang
+- Kien truc: Laravel MVC
+- Doi tuong su dung: Khach hang, nhan vien, admin
+- Muc tieu: Xay dung mot he thong dat mon va quan tri don hang co giao dien than thien, luong xu ly ro rang va de mo rong
 
-### Admin / Nhân viên
+## Chuc nang chinh
 
-- Xem dashboard thống kê doanh thu, đơn hàng, sản phẩm, khách hàng.
-- Quản lý sản phẩm: thêm, sửa, xóa, cập nhật tồn kho, bật/tắt trạng thái hiển thị.
-- Quản lý danh mục: thêm, sửa, xóa, bật/tắt hoạt động.
-- Quản lý đơn hàng: xem danh sách, xem chi tiết, cập nhật trạng thái, theo dõi lịch sử trạng thái.
-- Quản lý khách hàng: xem danh sách, chỉnh sửa thông tin, theo dõi lịch sử mua hàng.
-- Quản lý mã giảm giá: thêm, sửa, xóa, bật/tắt hoạt động.
-- Quản lý người dùng và phân quyền theo vai trò.
-- Quản lý danh sách đặt bàn và xác nhận/hủy bàn.
+### Phia khach hang
 
-## 2. Yêu cầu hệ thống
+- Xem trang chu, menu, blog, gallery va thong tin lien he
+- Xem chi tiet mon an va loc mon theo danh muc
+- Them san pham vao gio hang, cap nhat so luong va ap dung ma giam gia
+- Dat hang va theo doi lich su don hang
+- Dat ban truc tuyen
+- Quan ly ho so ca nhan, thong tin giao hang va danh sach yeu thich
+- Gui danh gia tren trang chu
 
-- PHP >= 8.1 (khuyến nghị 8.2)
-- Composer >= 2
-- MySQL hoặc MariaDB
-- Node.js >= 18
+### Phia quan tri
+
+- Dashboard thong ke doanh thu, don hang, san pham va khach hang
+- Quan ly san pham: them, sua, xoa, cap nhat ton kho, bat tat trang thai
+- Quan ly danh muc, ma giam gia va nguoi dung
+- Quan ly don hang, cap nhat trang thai don, theo doi lich su xu ly
+- Quan ly dat ban va khach hang
+- Phan quyen theo vai tro admin, staff, customer
+
+## Cong nghe su dung
+
+- Backend: PHP 8.2+, Laravel 12
+- Frontend: Blade, HTML, CSS, JavaScript
+- Database: MySQL
+- Build tools: Vite, NPM
+- Khac: Eloquent ORM, Migration, Seeder, Middleware phan quyen
+
+## Diem nhan ky thuat
+
+- To chuc code theo mo hinh MVC, tach biet controller, model, view va middleware
+- Su dung migration va seeder de khoi tao du lieu dong bo
+- Xay dung phan quyen theo role cho admin, nhan vien va khach hang
+- Co khu vuc dashboard va cac module CRUD phuc vu van hanh noi bo
+- San sang demo local qua `php artisan serve` va chia se tam thoi bang `ngrok`
+
+## Man hinh va pham vi nghiep vu
+
+- Khach hang: menu, gio hang, dat hang, dat ban, profile, wishlist
+- Van hanh noi bo: dashboard, products, orders, categories, customers, users, reservations, coupons
+- Xac thuc: dang ky, dang nhap, quen mat khau, cap nhat ho so
+
+## Cai dat va chay source
+
+### Yeu cau moi truong
+
+- PHP 8.2 tro len
+- Composer 2 tro len
+- MySQL hoac MariaDB
+- Node.js 18 tro len
 - NPM
 
-## 3. Cài đặt nhanh
+### 1. Cai dat package
 
 ```bash
 composer install
 npm install
 ```
 
-## 4. Cấu hình môi trường
-
-Tạo file `.env` từ mẫu:
+### 2. Tao file moi truong
 
 ```bash
 cp .env.example .env
 ```
 
-Nếu dùng Windows PowerShell:
+Neu dung Windows PowerShell:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Kiểm tra lại thông tin database trong `.env`:
+### 3. Cau hinh database trong `.env`
 
 ```env
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_DATABASE=restaurant
-DB_USERNAME=root
-DB_PASSWORD=123456
+DB_USERNAME=your_username
+DB_PASSWORD=your_password
 ```
 
-Nếu cần gửi email, cấu hình thêm mail trong `.env`:
-
-```env
-MAIL_MAILER=smtp
-MAIL_HOST=smtp.gmail.com
-MAIL_PORT=587
-MAIL_USERNAME=sincaysystem@gmail.com
-MAIL_PASSWORD=xzeohrsffevhggye
-MAIL_ENCRYPTION=tls
-MAIL_FROM_ADDRESS=sincaysystem@gmail.com
-MAIL_FROM_NAME="${APP_NAME}"
-```
-
-Tạo key ứng dụng:
+### 4. Tao app key va khoi tao database
 
 ```bash
 php artisan key:generate
+php artisan migrate --seed
+php artisan storage:link
 ```
 
-## 5. Khởi tạo database
-
-Tạo database `restaurant` trong MySQL trước, sau đó chạy:
-
-```bash
-php artisan migrate
-php artisan db:seed
-```
-
-Nếu cần làm mới toàn bộ dữ liệu:
+Neu can reset du lieu mau:
 
 ```bash
 php artisan migrate:fresh --seed
 ```
 
-## 6. Chạy dự án
+### 5. Chay du an
 
-### Cách 1: Chạy tách 2 terminal
-
-Terminal 1:
-
-```bash
-php artisan serve
-```
-
-Terminal 2:
-
-```bash
-npm run dev
-```
-
-### Cách 2: Build assets production
+Cach pho bien:
 
 ```bash
 npm run build
 php artisan serve
 ```
 
-Truy cập:
+Truy cap:
 
-- Frontend: `http://127.0.0.1:8000`
-- Admin: đăng nhập rồi vào `http://127.0.0.1:8000/dashboard`
+- Trang khach hang: `http://127.0.0.1:8000`
+- Trang quan tri: `http://127.0.0.1:8000/dashboard`
 
-## 7. Tài khoản mẫu (sau khi seed)
+Neu muon dev frontend theo thoi gian thuc:
 
-- Admin:
-    - Email: `admin@example.com`
-    - Mật khẩu: `123456`
-- Nhân viên:
-    - `staff1@example.com` / `123456`
-    - `staff2@example.com` / `123456`
-
-## 8. Cây thư mục dự án
-
-### Controllers (app/Http/Controllers/)
-
-```
-app/Http/Controllers/
-├── AboutController.php
-├── AuthController.php
-├── BlogController.php
-├── CartController.php
-├── CheckoutController.php
-├── ContactController.php
-├── Controller.php
-├── GalleryController.php
-├── HomeController.php
-├── MenuController.php
-├── ProfileController.php
-├── ReservationController.php
-├── WishlistController.php
-└── Admin/
-    ├── CategoriesController.php
-    ├── CouponController.php
-    ├── CustomersController.php
-    ├── DashboardController.php
-    ├── OrderController.php
-    ├── ProductsController.php
-    ├── ReservationsController.php
-    └── UsersController.php
+```bash
+php artisan serve
+npm run dev
 ```
 
-**Ghi chú:**
+## Tai khoan demo
 
-- Root controllers: Xử lý frontend khách hàng (Home, Menu, Cart, Profile, etc.).
-- `Admin/`: Controllers cho dashboard quản trị (CRUD danh mục, sản phẩm, đơn hàng, khách hàng, đặt bàn).
-- `Controller.php`: Base controller cha cho tất cả controllers khác.
+Sau khi chay seeder, co the dang nhap bang:
 
-### Blade Views (resources/views/)
+- Admin: `admin@example.com` / `123456`
+- User demo: `vana@example.com` / `123456`
+- Staff: `staff1@example.com` / `123456`
 
-```
-resources/views/
-├── dashboard.blade.php
-├── reload.blade.php
-├── welcome.blade.php
-├── admin/
-│   ├── app.blade.php
-│   ├── categories_create.blade.php
-│   ├── categories_edit.blade.php
-│   ├── categories.blade.php
-│   ├── coupon_create.blade.php
-│   ├── coupon_edit.blade.php
-│   ├── coupon.blade.php
-│   ├── customers_create.blade.php
-│   ├── customers_edit.blade.php
-│   ├── customers.blade.php
-│   ├── orders.blade.php
-│   ├── products_create.blade.php
-│   ├── products_edit.blade.php
-│   ├── products_show.blade.php
-│   ├── products.blade.php
-│   ├── reservations.blade.php
-│   ├── show.blade.php
-│   ├── user_role_create.blade.php
-│   ├── user_role_edit.blade.php
-│   ├── users_create.blade.php
-│   ├── users.blade.php
-│   └── partials/
-│       ├── dashboard_content.blade.php
-│       ├── orders_table.blade.php
-│       ├── reservations_stats.blade.php
-│       └── reservations_table.blade.php
-├── auth/
-│   ├── forgot.blade.php
-│   ├── login.blade.php
-│   ├── register.blade.php
-│   └── reset.blade.php
-├── frontend/
-│   ├── about.blade.php
-│   ├── blog-detail.blade.php
-│   ├── blog.blade.php
-│   ├── cart.blade.php
-│   ├── checkout.blade.php
-│   ├── contact.blade.php
-│   ├── gallery.blade.php
-│   ├── menu.blade.php
-│   ├── my_order_show.blade.php
-│   ├── my_orders.blade.php
-│   ├── notifications.blade.php
-│   ├── product_detail.blade.php
-│   ├── profile.blade.php
-│   ├── vouchers.blade.php
-│   ├── wishlist.blade.php
-│   └── partials/
-│       ├── cart_items.blade.php
-│       ├── cart_summary.blade.php
-│       └── menu_content.blade.php
-├── layouts/
-│   └── sincay.blade.php
-└── partials/
-    ├── footer.blade.php
-    └── header.blade.php
+## Cau truc thu muc chinh
+
+```text
+app/
+bootstrap/
+config/
+database/
+public/
+resources/
+routes/
+storage/
+tests/
 ```
 
-**Ghi chú:**
+Mo ta ngan:
 
-- `admin/`: Giao diện dashboard và quản lý (sản phẩm, đơn hàng, khách hàng, đặt bàn).
-- `auth/`: Trang đăng nhập, đăng ký, quên mật khẩu.
-- `frontend/`: Giao diện khách hàng (menu, giỏ hàng, profile, đơn hàng).
-- `layouts/`: Layout chính `sincay.blade.php`.
-- `partials/`: Các component dùng chung (header, footer). Mỗi thư mục con cũng có partials riêng.
+- `app/Http/Controllers`: xu ly logic cho frontend va admin
+- `app/Models`: model nghiep vu nhu User, Product, Order, Coupon, Reservation
+- `app/Http/Middleware`: middleware xac thuc va phan quyen
+- `database/migrations`: cau truc bang du lieu
+- `database/seeders`: du lieu mau cho tai khoan va nghiep vu
+- `resources/views`: giao dien Blade cho khach hang va trang quan tri
+- `public/assets`: tai nguyen tinh nhu CSS, JS, hinh anh
 
-### Toàn bộ dự án (tóm tắt)
-
-```
-src/
-├── app/
-│   ├── Http/
-│   │   ├── Controllers/
-│   │   ├── Middleware/
-│   │   └── Requests/
-│   ├── Models/
-│   ├── Services/
-│   ├── Contracts/
-│   └── Providers/
-├── bootstrap/
-├── config/
-├── database/
-│   ├── factories/
-│   ├── migrations/
-│   └── seeders/
-├── public/
-│   └── assets/
-├── resources/
-│   ├── views/
-│   ├── css/
-│   └── js/
-├── routes/
-├── storage/
-├── tests/
-├── artisan
-├── composer.json
-├── package.json
-└── README.md
-```
-
-## 9. Mô tả các thư mục chính
-
-- `app/`
-  Chứa toàn bộ code nghiệp vụ chính của hệ thống.
-
-- `app/Http/Controllers/`
-  Chi tiết cây thư mục ở mục 8.
-
-- `resources/views/`
-  Chi tiết cây thư mục ở mục 8.
-
-- `app/Models/`
-  Chứa các model Eloquent như `User`, `Product`, `Order`, `OrderItem`, `Coupon`, `Reservation`, `Wishlist`.
-
-- `app/Services/`
-  Chứa service xử lý nghiệp vụ dùng chung, ví dụ `InventoryService` để quản lý nhập/xuất tồn kho.
-
-- `app/Contracts/`
-  Chứa interface hoặc contract dùng cho service/class nghiệp vụ.
-
-- `app/Providers/`
-  Chứa các provider cấu hình dữ liệu dùng chung cho toàn hệ thống.
-
-- `config/`
-  Chứa các file cấu hình của Laravel như app, database, mail, session.
-
-- `database/migrations/`
-  Chứa các migration dùng để tạo và cập nhật cấu trúc bảng trong database.
-
-- `database/seeders/`
-  Chứa seeder để sinh dữ liệu mẫu như tài khoản, danh mục, sản phẩm, mã giảm giá.
-
-- `public/assets/`
-  Chứa tài nguyên tĩnh như CSS, JavaScript, hình ảnh, thư viện vendor.
-
-- `resources/views/`
-  Chứa giao diện Blade.
-    - `frontend/`: giao diện phía khách hàng.
-    - `admin/`: giao diện quản trị.
-    - `partials/`: các phần giao diện dùng lại như header, footer, cart item.
-    - `layouts/`: layout dùng chung cho nhiều trang.
-
-- `resources/js/`, `resources/css/`
-  Chứa source asset dùng cho quá trình build bằng Vite.
-
-- `routes/`
-  Chứa file định nghĩa route web và api của hệ thống.
-
-- `storage/`
-  Chứa log, cache, session và các file upload khi dùng storage.
-
-- `tests/`
-  Chứa các file kiểm thử của dự án.
-
-## 10. Lệnh hữu ích
+## Lenh huu ich
 
 ```bash
 php artisan route:list
@@ -348,37 +172,20 @@ php artisan view:clear
 php artisan storage:link
 ```
 
-## 11. Troubleshooting
+## Huong demo online tam thoi
 
-### Lỗi không kết nối được database
-
-- Kiểm tra DB đã tạo chưa (`restaurant`).
-- Kiểm tra lại `DB_USERNAME`, `DB_PASSWORD` trong `.env`.
-- Chạy lại:
+Du an co the demo nhanh qua `ngrok`:
 
 ```bash
-php artisan config:clear
+php artisan serve
+ngrok http 8000
 ```
 
-### Lỗi không load CSS/JS
+Sau do gui link `https://...ngrok-free.dev` cho nguoi xem.
 
-- Chạy `npm install` và `npm run dev`.
-- Hard refresh trình duyệt (`Ctrl + F5`).
+## Ghi chu danh cho nha tuyen dung
 
-### Lỗi migration do bảng đã tồn tại
+- Day la du an tap trung vao nghiep vu web backend va van hanh he thong cho nha hang
+- Phan admin va customer duoc tach ro rang theo role va luong xu ly
+- Du an the hien kha nang lam viec voi Laravel MVC, CRUD, authentication, phan quyen, migration, seeder va to chuc source code co cau truc
 
-```bash
-php artisan migrate:fresh --seed
-```
-
-### Lỗi quyền truy cập ảnh (nếu dùng storage)
-
-```bash
-php artisan storage:link
-```
-
-## 12. Ghi chú
-
-- Dự án sử dụng Laravel MVC, dữ liệu chính thao tác qua Eloquent, Migration và Seeder.
-- Khi chỉnh sửa nội dung tiếng Việt trong file, nên lưu UTF-8 không BOM để tránh lỗi phông chữ.
-- Nếu cần đồng bộ dữ liệu mẫu, nên chạy lại seeder sau khi migrate.
